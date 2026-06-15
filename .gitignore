@@ -1,0 +1,53 @@
+# Hermes Agent / runtime artifacts (MAY CONTAIN SECRETS)
+.env
+auth.json
+auth.lock
+*.lock
+config.yaml
+config.yaml.bak.*
+memories/
+sessions/
+logs/
+cache/
+node/
+node_modules/
+audio_cache/
+image_cache/
+.bundled_manifest
+.curator_state
+.usage.json
+.usage.json.lock
+models_dev_cache.json
+ollama_cloud_models_cache.json
+interrupt_debug.log
+.skills_prompt_snapshot.json
+.install_method
+.hermes_history
+SOUL.md
+hermes-agent/
+hooks/
+bin/
+
+# Large binary evidence files (too big for GitHub, NOT open-source)
+*.E01
+*.e01
+*.raw
+*.7z
+*.zip
+*.vmdk
+*.img
+*.vhd
+*.pptx
+*.docx
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Large forensics output files
+bodyfile.txt
+super_timeline.csv
+plaso.plaso

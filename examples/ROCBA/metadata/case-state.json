@@ -1,0 +1,160 @@
+{
+  "case_id": "ROCBA",
+  "case_name": "ROCBA — Stark Research Labs IP Theft",
+  "status": "completed",
+  "created_utc": "2026-06-13T00:00:00Z",
+  "completed_utc": "2026-06-13T01:15:00Z",
+  "evidence": [
+    {
+      "evidence_id": "ev-001",
+      "description": "SRL-FORGE Windows 10 disk image (E01 format)",
+      "path": "/mnt/e/SANS Hackathon/ROCBA/exports/disk/",
+      "type": "disk_image",
+      "size_bytes": 87000000000,
+      "sha256": "see metadata/disk-sha256.txt",
+      "hash_verified": true
+    },
+    {
+      "evidence_id": "ev-002",
+      "description": "Rocba-Memory raw memory dump",
+      "path": "/mnt/e/SANS Hackathon/ROCBA/evidence/Rocba-Memory/Rocba-Memory.raw",
+      "type": "memory_dump",
+      "size_bytes": 17700000000,
+      "sha256": "see metadata/evidence-hashes.txt",
+      "hash_verified": true
+    },
+    {
+      "evidence_id": "ev-003",
+      "description": "Registry hive exports",
+      "path": "/mnt/e/SANS Hackathon/ROCBA/exports/registry/",
+      "type": "registry",
+      "items": ["SAM", "SECURITY", "SOFTWARE", "SYSTEM", "fredr_NTUSER.DAT", "srlh_NTUSER.DAT", "fredr_UsrClass.dat", "srlh_UsrClass.dat", "Amcache.hve"],
+      "hash_verified": true
+    },
+    {
+      "evidence_id": "ev-004",
+      "description": "Event log exports",
+      "path": "/mnt/e/SANS Hackathon/ROCBA/exports/evtx/",
+      "type": "event_logs",
+      "items": ["Application.evtx", "Security.evtx", "System.evtx", "PowerShell.evtx", "archived Security logs"],
+      "hash_verified": true
+    },
+    {
+      "evidence_id": "ev-005",
+      "description": "Browser artifacts",
+      "path": "/mnt/e/SANS Hackathon/ROCBA/exports/browser/",
+      "type": "browser",
+      "items": ["Chrome History.db", "Bookmarks", "Login Data", "Web Data"],
+      "hash_verified": true
+    },
+    {
+      "evidence_id": "ev-006",
+      "description": "LNK files",
+      "path": "/mnt/e/SANS Hackathon/ROCBA/exports/lnk/",
+      "type": "lnk",
+      "items": "13+ parsed LNK files",
+      "hash_verified": true
+    },
+    {
+      "evidence_id": "ev-007",
+      "description": "MFT export",
+      "path": "/mnt/e/SANS Hackathon/ROCBA/exports/mft/$MFT",
+      "type": "mft",
+      "size_bytes": 469000000,
+      "hash_verified": true
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "ag-001",
+      "agent_type": "triage",
+      "status": "completed",
+      "started_utc": "2026-06-13T00:00:30Z",
+      "completed_utc": "2026-06-13T00:02:15Z",
+      "assigned_evidence": ["ev-001", "ev-002", "ev-003", "ev-004", "ev-005", "ev-006", "ev-007"],
+      "output_dir": "./analysis/",
+      "findings_count": 0,
+      "notes": "Initial case classification complete. Evidence types: disk, memory, registry, evtx, browser, lnk, mft."
+    },
+    {
+      "agent_id": "ag-002",
+      "agent_type": "disk",
+      "status": "completed",
+      "started_utc": "2026-06-13T00:02:20Z",
+      "completed_utc": "2026-06-13T00:06:45Z",
+      "assigned_evidence": ["ev-001"],
+      "output_dir": "./analysis/disk/",
+      "findings_count": 3,
+      "notes": "NTFS analysis complete. bodyfile.txt generated. MFT parsed. Key files located: BitLocker recovery keys, SDelete.zip, PST export files, Google Drive artifacts."
+    },
+    {
+      "agent_id": "ag-003",
+      "agent_type": "registry",
+      "status": "completed",
+      "started_utc": "2026-06-13T00:02:25Z",
+      "completed_utc": "2026-06-13T00:08:10Z",
+      "assigned_evidence": ["ev-003", "ev-004"],
+      "output_dir": "./analysis/registry/",
+      "findings_count": 27,
+      "notes": "All registry hives parsed. Shellbags, UserAssist, typed paths, comdlg32, recent docs, services, run MRU, USB devices extracted for fredr and srl-h. EVTX parsed: System EID 16/10016, Application, Security."
+    },
+    {
+      "agent_id": "ag-004",
+      "agent_type": "memory",
+      "status": "completed",
+      "started_utc": "2026-06-13T00:02:30Z",
+      "completed_utc": "2026-06-13T00:05:55Z",
+      "assigned_evidence": ["ev-002"],
+      "output_dir": "./analysis/memory/",
+      "findings_count": 4,
+      "notes": "Volatility 3 partial analysis. pslist, cmdline completed. Symbol tables limited some kernel analysis."
+    },
+    {
+      "agent_id": "ag-005",
+      "agent_type": "timeline",
+      "status": "completed",
+      "started_utc": "2026-06-13T00:08:15Z",
+      "completed_utc": "2026-06-13T00:13:30Z",
+      "assigned_evidence": ["ev-001", "ev-003", "ev-004"],
+      "output_dir": "./analysis/timeline/",
+      "findings_count": 0,
+      "notes": "Plaso super-timeline generated. Timeline correlates Nov 14 03:42-14:10 incident window with Oct 20-27 pre-positioning."
+    },
+    {
+      "agent_id": "ag-006",
+      "agent_type": "ioc",
+      "status": "completed",
+      "started_utc": "2026-06-13T00:08:20Z",
+      "completed_utc": "2026-06-13T00:10:15Z",
+      "assigned_evidence": ["ev-001", "ev-003", "ev-006"],
+      "output_dir": "./analysis/ioc/",
+      "findings_count": 1,
+      "notes": "YARA scan: SDelete.zip identified in exports/yara_hits/."
+    },
+    {
+      "agent_id": "ag-007",
+      "agent_type": "reporter",
+      "status": "completed",
+      "started_utc": "2026-06-13T00:13:35Z",
+      "completed_utc": "2026-06-13T00:15:00Z",
+      "assigned_evidence": "all",
+      "output_dir": "./reports/",
+      "findings_count": 1,
+      "notes": "FINAL_REPORT.md generated. 406 lines. All findings artifact-attributed. Self-corrections documented."
+    }
+  ],
+  "summary": {
+    "total_findings": 46,
+    "artifact_citations": 53,
+    "uncited_claims": 2,
+    "self_corrections": 3,
+    "agents_spawned": 7,
+    "parallel_phases": 3,
+    "investigation_duration_minutes": 15,
+    "primary_suspect": "fredr (Fred Rocba)",
+    "insider_accessory": "srl-h (SRL Helpdesk)",
+    "attack_vector": "Physical access",
+    "exfiltration_methods": ["Google Drive File Stream", "USB removable media (Lexar CRIMSON2 F:)", "PST email export"],
+    "stolen_ip_description": "ADAMANTIUM/Vibranium/Rocnadium alloy formula, defense research, weapons platform data (Airwolf, Gunstar, Blue Thunder, KITT, Starfury), SRL email archive"
+  }
+}

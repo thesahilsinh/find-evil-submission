@@ -1,0 +1,24 @@
+This directory contains the extracted registry hives from the ROCBA case disk image.
+Full registry exports are not included in this repo due to size and privacy constraints.
+
+Hives present in the original case:
+- SAM
+- SECURITY
+- SOFTWARE
+- SYSTEM
+- fredr_NTUSER.DAT
+- srlh_NTUSER.DAT
+- fredr_UsrClass.dat
+- srlh_UsrClass.dat
+- Amcache.hve
+
+Parsed outputs included in analysis/registry/:
+- fredr_NTUSER_userassist.txt
+- fredr_NTUSER_shellbags.txt
+- fredr_NTUSER_typedpaths.txt
+- fredr_NTUSER comdlg32
+- fredr_NUSER_recentdocs.txt
+- srlh_NTUSER_userassist.txt
+- security_csv/ (Event log CSV exports)
+- system_csv/
+- application_csv/

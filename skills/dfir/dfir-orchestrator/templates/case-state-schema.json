@@ -1,0 +1,63 @@
+{
+  "case_schema": {
+    "case_id": "string (auto-generated UUID4)",
+    "case_name": "string (user-provided)",
+    "created_at": "ISO8601 UTC timestamp",
+    "status": "pending | running | paused | completed | failed",
+    "evidence_items": [
+      {
+        "evidence_id": "UUID",
+        "type": "memory | disk | logs | network | registry | filesystem",
+        "path": "absolute path",
+        "original_path": "original evidence path before ingest",
+        "acquired_by": "tool/agent name",
+        "acquired_at": "ISO8601 UTC timestamp",
+        "hash_md5": "computed md5",
+        "hash_sha256": "computed sha256",
+        "verified": "boolean",
+        "routing": {
+          "assigned_to": "agent_name",
+          "priority": "critical | high | medium | low",
+          "status": "queued | running | completed | failed"
+        }
+      }
+    ],
+    "agents": [
+      {
+        "agent_id": "UUID",
+        "agent_type": "triage | memory | disk | registry | timeline | network | ioc | reporter",
+        "status": "idle | running | completed | failed",
+        "assigned_evidence": "[]evidence_id",
+        "dependencies": "[]agent_id (agents this one depends on)",
+        "output_dir": "./reports/<case_id>/<agent_type>/",
+        "results_started_at": "ISO8601 UTC timestamp",
+        "results_completed_at": "ISO8601 UTC timestamp",
+        "findings": [
+          {
+            "severity": "critical | high | medium | low | info",
+            "title": "string",
+            "description": "string",
+            "affected_evidence": "evidence_id",
+            "ioc_type": "C2 | malware | persistence | lateral | data_exfil | other",
+            "recommendation": "string",
+            "raw_output_path": "path to supporting data"
+          }
+        ]
+      }
+    ],
+    "timeline": {
+      "events": [
+        {
+          "timestamp": "ISO8601 UTC timestamp",
+          "agent": "agent_type or user",
+          "event": "string description",
+          "artifact_path": "optional path to output"
+        }
+      ]
+    },
+    "final_report": {
+      "path": "./reports/<case_id>/FINAL_REPORT.md",
+      "status": "pending | generated | reviewed"
+    }
+  }
+}

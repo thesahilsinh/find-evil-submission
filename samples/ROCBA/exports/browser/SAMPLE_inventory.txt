@@ -1,0 +1,7 @@
+This directory contains Chrome/Edge browser artifacts.
+
+Key findings from ROCBA case:
+- Chrome History.db: fred.rocba@gmail.com logged in
+- Google Drive browsing: G:\My Drive\STARK-RESEARCH-LABS FOLDER
+- Gunstar Wiki research: thelaststarfighter.fandom.com
+- GoogleDriveFSSetup.exe downloaded from F:\CRIMSON2 on 2020-11-10 14:12

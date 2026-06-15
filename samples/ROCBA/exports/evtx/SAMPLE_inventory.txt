@@ -1,0 +1,8 @@
+This directory contains extracted Windows Event Log files.
+Original E01 disk image is required for full EVTX export.
+
+Key events from ROCBA investigation:
+- System.evtx: EID 16 (kernel hive load at 03:42:58 UTC), EID 10016 (DCOM at 04:12:50)
+- Win32k events: console unlock at 03:42:46 UTC (EID 267)
+- Application.evtx: Google Drive mount events, SPP activation, Office install
+- Security.evtx: EID 4625 (Nov 15 brute force) — all FAILED, Type 3
