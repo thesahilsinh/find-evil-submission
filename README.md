@@ -74,7 +74,7 @@ Output is a structured investigative narrative, not a raw execution log. The rep
 
 ```bash
 # 1. Clone this repo on your SIFT Workstation
-git clone https://github.com/<your-username>/find-evil-submission.git
+git clone https://github.com/thesahilsinh/find-evil-submission.git
 cd find-evil-submission
 
 # 2. Install Hermes Agent (if not already installed)
